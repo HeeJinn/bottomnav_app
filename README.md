@@ -1,17 +1,27 @@
-# bottomnav_app
+# 🚀 Flutter Optimized Nested Navigation (GoRouter)
 
-A new Flutter project.
+A clean, production-ready implementation of nested bottom navigation in Flutter using the `go_router` package. 
 
-## Getting Started
+This project demonstrates how to set up an intuitive tabbed interface while solving common navigation pitfalls: preserving tab state, hiding the bottom nav bar on specific screens, intelligently handling the Android system back button, and optimizing page transitions to eliminate UI lag.
 
-This project is a starting point for a Flutter application.
+## ✨ Key Features
 
-A few resources to get you started if this is your first Flutter project:
+* **State Preservation:** Uses `StatefulShellRoute.indexedStack` to ensure scroll positions and user inputs remain intact when switching between tabs.
+* **Dynamic Bottom Navigation Bar:** Demonstrates how to push full-screen pages (e.g., a Details screen) *over* the bottom navigation bar using `parentNavigatorKey`.
+* **Smart Back Button Handling:** Implements `PopScope` to intercept the system back button, ensuring users are gracefully routed back to the Home tab before accidentally exiting the app.
+* **Optimized Page Transitions:** Replaces the heavy default Android Zoom Page Transition with lightweight, custom transitions (like Slide or Fade) to eliminate swipe-back lag and ensure buttery smooth performance.
+* **Clean Folder Structure:** Logic is neatly separated into `navigation/` and `screens/` directories for maximum maintainability.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 📂 Project Structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+lib/
+├── navigation/
+│   ├── app_router.dart             # GoRouter configuration & routes
+│   └── scaffold_with_nav_bar.dart  # StatefulNavigationShell & PopScope implementation
+├── screens/
+│   ├── home_screen.dart            # Index 0
+│   ├── details_screen.dart         # Full-screen route (hides bottom nav)
+│   ├── profile_screen.dart         # Index 1
+│   └── settings_screen.dart        # Index 2
+└── main.dart                       # App entry point & Theme configuration
