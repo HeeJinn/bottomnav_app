@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
-  static final String routeName = '/profile';
-  static final String title = 'Profile';
-  static final Widget tabIcon = Icon(Icons.person);
+  static const String routeName = '/profile';
+  static const String title = 'Profile';
+  static const Widget tabIcon = Icon(Icons.person);
 
   @override
   Widget build(BuildContext context) {

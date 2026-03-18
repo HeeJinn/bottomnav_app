@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-  static final String routeName = '/';
-  static final String title = 'Home';
-  static final Widget tabIcon = Icon(Icons.home);
+  static const String routeName = '/';
+  static const String title = 'Home';
+  static const Widget tabIcon = Icon(Icons.home);
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +20,9 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                context.go(DetailScreen.routeName);
-                
+                // Push onto the Home branch stack so the bottom-nav state is
+                // preserved while users drill into Home-specific pages.
+                context.push(DetailScreen.fullPath);
               },
               child: Text('Go to Details'),
             ),

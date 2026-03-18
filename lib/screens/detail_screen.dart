@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key});
-  static final String routeName = '/details';
+  // This is the child path inside the Home branch route definition.
+  static const String routeName = 'details';
+  // This is the full location used when navigating with push/go.
+  static const String fullPath = '/details';
 
   @override
   Widget build(BuildContext context) {

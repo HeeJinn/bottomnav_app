@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
-  static final String routeName = '/settings';
-  static final String title = 'Settings';
-  static final Widget tabIcon = Icon(Icons.settings);
+  static const String routeName = '/settings';
+  static const String title = 'Settings';
+  static const Widget tabIcon = Icon(Icons.settings);
 
   @override
   Widget build(BuildContext context) {

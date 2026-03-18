@@ -24,9 +24,12 @@ final GoRouter router = GoRouter(
               builder: (context, state) => const HomeScreen(),
               routes: [
                 GoRoute(
+                  // Keep Home details in the Home branch stack so each tab
+                  // manages its own navigation history independently.
                   path: DetailScreen.routeName,
-                  builder: (context, state) => DetailScreen(),
+                  // use parentNav if fullscreen
                   parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => const DetailScreen(),
                 ),
               ],
             ),
@@ -36,7 +39,7 @@ final GoRouter router = GoRouter(
           routes: [
             GoRoute(
               path: SettingsScreen.routeName,
-              builder: (context, state) => SettingsScreen(),
+              builder: (context, state) => const SettingsScreen(),
             ),
           ],
         ),
@@ -44,7 +47,7 @@ final GoRouter router = GoRouter(
           routes: [
             GoRoute(
               path: ProfileScreen.routeName,
-              builder: (context, state) => ProfileScreen(),
+              builder: (context, state) => const ProfileScreen(),
             ),
           ],
         ),
